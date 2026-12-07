@@ -41,7 +41,10 @@ const lag = ["Nordlys Gaming", "Team Fløya", "Breivang Bears", "Tromsø Titans"
 //
 // Sjekk: Konsollen viser <p id="info">. Står det null, er id-en skrevet feil.
 
-
+const tittel = document.getElementById("tittel");
+const infoElement = document.getElementById("info");
+console.log(tittel);
+console.log(infoElement);
 
 
 // ---------- Oppgave 2: Endre tekst ----------
@@ -67,7 +70,6 @@ const lag = ["Nordlys Gaming", "Team Fløya", "Breivang Bears", "Tromsø Titans"
 
 
 tittel.textContent = navn;
-const  infoElement= document.getElementById("info");
 infoElement.textContent = info;
 
 
@@ -82,6 +84,9 @@ infoElement.textContent = info;
 // a) Gi tittel en farge.
 // b) Gi infoElement en bakgrunnsfarge.
 
+tittel.style.color = "#dea15e";
+infoElement.style.backgroundColor = "#252525";
+infoElement.style.color = "white";
 
 
 // ---------- Oppgave 4: Reagere på et klikk ----------
@@ -99,6 +104,12 @@ infoElement.textContent = info;
 //
 // Sjekk: Konsollen viser «Du klikket på knappen!» ved hvert klikk.
 
+const fargeKnapp = document.getElementById("fargeKnapp");
+fargeKnapp.addEventListener("click", function () {
+  console.log("Du klikket på knappen!");
+  fargeIndex = (fargeIndex + 1) % farger.length;
+  tittel.style.color = farger[fargeIndex];
+});
 
 // ---------- Oppgave 5: Klikk som endrer siden ----------
 // Her setter du sammen oppgave 3 og 4.
@@ -110,8 +121,8 @@ infoElement.textContent = info;
 // Tips: Lag en liste med farger og en som teller når du går til neste farge. 
 // Sjekk: Tittelen bytter farge når du klikker.
 
-
-
+const farger = ["#dea15e", "#80caff", "#a6e3a1"];
+let fargeIndex = 0;
 
 // ---------- Oppgave 6: Telle klikk ----------
 // Nå skal vi se på en variabel som endres ved klikk.
@@ -129,7 +140,14 @@ infoElement.textContent = info;
 //
 // Sjekk: Tre klikk gir «3 har sagt at de kommer.»
 
+const kommerKnapp = document.getElementById("kommerKnapp");
+const antallDeltakere = document.getElementById("antallDeltakere");
+let deltakere = 0;
 
+kommerKnapp.addEventListener("click", function () {
+  deltakere++;
+  antallDeltakere.textContent = deltakere;
+});
 
 // ---------- Oppgave 7: Lese det brukeren skriver ----------
 // Byggekloss: felt.value
@@ -144,7 +162,9 @@ infoElement.textContent = info;
 // c) Vis «Velkommen til BreiLAN, Sara!» i hilsen, med navnet brukeren skrev.
 //    Hint: "Velkommen til BreiLAN, " + navnFelt.value + "!"
 
-
+const navnFelt = document.getElementById("navnFelt");
+const hilsKnapp = document.getElementById("hilsKnapp");
+const hilsen = document.getElementById("hilsen");
 
 // ---------- Oppgave 8: Sjekk det brukeren skriver ----------
 // Her bruker du if sammen med .value. "Value" henter inn verdien fra tekstfeltet
@@ -160,7 +180,16 @@ infoElement.textContent = info;
 // Endre klikk-funksjonen fra oppgave 7: er feltet tomt, skal hilsen
 // vise «Skriv navnet ditt først.»
 
+hilsKnapp.addEventListener("click", function () {
+  console.log(navnFelt.value);
+  const deltakerNavn = navnFelt.value.trim();
 
+  if (deltakerNavn === "") {
+    hilsen.textContent = "Skriv navnet ditt først.";
+  } else {
+    hilsen.textContent = "Velkommen til BreiLAN, " + deltakerNavn + "!";
+  }
+});
 
 // ---------- Oppgave 9: Lage et nytt element ----------
 // Vi skal bruke:  document.createElement og appendChild
@@ -178,8 +207,14 @@ infoElement.textContent = info;
 // b) Legg til «Minecraft» i lista, som i eksempelet.
 // c) Legg til «Rocket League» på samme måte.
 
+const spillListe = document.getElementById("spill");
 
-
+// const minecraft = document.createElement("li");
+// minecraft.textContent = "Minecraft";
+// spillListe.appendChild(minecraft);
+// const rocketLeague = document.createElement("li");
+// rocketLeague.textContent = "Rocket League";
+// spillListe.appendChild(rocketLeague);
 
 // ---------- Oppgave 10: Lister med en løkke ----------
 // Her setter du sammen oppgave 9 og for-løkken. Løkka lager ett <li> per spill.
@@ -198,4 +233,41 @@ infoElement.textContent = info;
 //
 // Sjekk: Siden viser fem spill, fire lag og «4 lag er påmeldt».
 
+for (const spillNavn of spill) {
+  const li = document.createElement("li");
+  li.textContent = spillNavn;
+  spillListe.appendChild(li);
+}
+
+const lagListe = document.getElementById("lag");
+for (const lagNavn of lag) {
+  const li = document.createElement("li");
+  li.textContent = lagNavn;
+  lagListe.appendChild(li);
+}
+
+document.getElementById("antallLag").textContent = lag.length + " lag er påmeldt";
+
+
+// ---------- Oppgave 11: Vis og skjul regler ----------
+
+const reglerKnapp = document.getElementById("reglerKnapp");
+const regler = document.getElementById("regler");
+
+reglerKnapp.addEventListener("click", function () {
+  const skjult = regler.classList.toggle("skjult");
+  reglerKnapp.textContent = skjult ? "Vis regler" : "Skjul regler";
+});
+
+
+// ---------- Oppgave 12: Bytt mellom lys og mørk modus ----------
+
+const lysKnapp = document.getElementById("lysKnapp");
+lysKnapp.textContent = "Lys modus";
+
+lysKnapp.addEventListener("click", function () {
+  const lys = document.body.classList.toggle("lys");
+  lysKnapp.textContent = lys ? "Mørk modus" : "Lys modus";
+  tittel.style.filter = lys ? "brightness(0.5)" : "";
+});
 
